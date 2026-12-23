@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>深渊微光 · 深海发光生物图鉴</title>
+  <meta name="description" content="从海面下潜到 6,000 米：拖动下潜模拟器，观察阳光如何退场，认识萤火鱿、吸血鬼乌贼、角鮟鱇与警报水母四位会发光的深海居民。">
+  <meta name="theme-color" content="#030914">
+  <meta property="og:title" content="深渊微光 · 深海发光生物图鉴">
+  <meta property="og:description" content="阳光到不了的地方，生命自己点灯。一台可操作的下潜模拟器与四份深海发光物种档案。">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preload" as="image" href="assets/hero-poster.webp" type="image/webp">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header" id="site-header">
+    <nav class="nav container" aria-label="主导航">
+      <a class="brand" href="#top" aria-label="深渊微光，回到首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M5 16c0-6 4.9-10 11-10s11 4 11 10H5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M10 16v5m6-5v7m6-7v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="16" cy="10.5" r="1.5" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">深渊微光<small>ABYSSAL GLOW</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="#dive">下潜实验</a>
+        <a href="#guide">发光图鉴</a>
+        <a href="#notes">观测笔记</a>
+      </div>
+      <a class="nav-cta" href="#dive">
+        开始下潜
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10m0 0 4-4m-4 4L4 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-media" aria-hidden="true">
+        <video class="hero-video" id="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.webp" tabindex="-1">
+          <source src="assets/hero.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-fade" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow reveal" style="--reveal-delay: 80ms"><span>深海观测档案 · VOL. 01</span></p>
+          <h1 class="hero-title reveal" id="hero-title" style="--reveal-delay: 160ms">
+            <span>深渊</span><span class="accent">微光</span>
+          </h1>
+          <p class="hero-lede reveal" style="--reveal-delay: 260ms">阳光到不了的地方，生命自己点灯。</p>
+          <p class="hero-desc reveal" style="--reveal-delay: 340ms">从海面下潜到 6,000 米，用一台可操作的下潜模拟器和四份物种档案，认识那些把黑暗变成舞台的深海居民。</p>
+          <div class="hero-actions reveal" style="--reveal-delay: 420ms">
+            <a class="btn btn-primary" href="#dive">
+              开始下潜
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10m0 0 4-4m-4 4L4 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#guide">先看发光图鉴</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-footer">
+        <div class="hero-footer-inner">
+          <div class="hero-meta">
+            <span class="hero-meta-item"><i class="pulse-dot" aria-hidden="true"></i><span id="hero-media-label">影像 · AI 生成概念片段</span></span>
+            <span class="hero-meta-item meta-range">深度范围 0–6,000 m</span>
+          </div>
+          <div class="hero-player" role="group" aria-label="背景视频控制">
+            <button class="player-btn" id="video-toggle" type="button" aria-label="暂停背景视频" aria-pressed="false">
+              <svg class="icon-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.5" width="3.2" height="11" rx="1"/><rect x="9.3" y="2.5" width="3.2" height="11" rx="1"/></svg>
+              <svg class="icon-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.6 2.6a1 1 0 0 1 1.5-.86l7 4.9a1 1 0 0 1 0 1.72l-7 4.9a1 1 0 0 1-1.5-.86V2.6Z"/></svg>
+            </button>
+            <span class="player-time" id="player-time">0:00 / 0:12</span>
+            <input class="player-progress" id="video-progress" type="range" min="0" max="100" step="0.1" value="0" aria-label="背景视频进度">
+          </div>
+          <a class="scroll-cue" href="#dive" aria-label="向下滚动到下潜实验">
+            <span class="scroll-mouse" aria-hidden="true"></span>
+            <span>向下下潜</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dive" id="dive" aria-labelledby="dive-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-num">01</span><span>下潜实验 · DIVE CONSOLE</span></p>
+            <h2 class="section-title" id="dive-title">拖动深度，<br>看阳光如何<span class="title-accent">退场</span>。</h2>
+          </div>
+          <p class="section-intro">把滑块当作潜水器的深度控制器。每下潜 100 米，阳光约衰减为原来的十分之一：到 200 米只剩约 1%，到 1,000 米只剩约 10<sup>−8</sup>%。往下拖，观察深度、光照、水温、压力与生物发光如何一起改变。</p>
+        </header>
+
+        <div class="console reveal" id="dive-console">
+          <div class="console-top">
+            <span class="console-id">ROV-01 · 实时读数</span>
+            <div class="presets" role="group" aria-label="快速选择深度">
+              <button class="preset" type="button" data-depth="0" aria-pressed="true">0 m</button>
+              <button class="preset" type="button" data-depth="200" aria-pressed="false">200 m</button>
+              <button class="preset" type="button" data-depth="1000" aria-pressed="false">1,000 m</button>
+              <button class="preset" type="button" data-depth="4000" aria-pressed="false">4,000 m</button>
+              <button class="preset" type="button" data-depth="6000" aria-pressed="false">6,000 m</button>
+            </div>
+          </div>
+
+          <div class="slider-area">
+            <div class="slider-head">
+              <label for="depth-slider">下潜深度</label>
+              <span class="slider-hint">拖动滑块，或使用方向键微调</span>
+              <output id="slider-output" for="depth-slider">0 m</output>
+            </div>
+            <input class="depth-slider" id="depth-slider" type="range" min="0" max="6000" step="10" value="0" aria-valuetext="0 米，透光带">
+            <div class="slider-ticks" aria-hidden="true">
+              <span>0</span><span>1,000</span><span>2,000</span><span>3,000</span><span>4,000</span><span>5,000</span><span>6,000 m</span>
+            </div>
+            <ul class="zone-legend" aria-label="深度带图例">
+              <li data-zone="sunlight"><i aria-hidden="true"></i>透光带 0–200 m</li>
+              <li data-zone="twilight"><i aria-hidden="true"></i>弱光带 200–1,000 m</li>
+              <li data-zone="midnight"><i aria-hidden="true"></i>无光带 1,000–4,000 m</li>
+              <li data-zone="abyssal"><i aria-hidden="true"></i>深渊带 4,000–6,000 m</li>
+            </ul>
+          </div>
+
+          <div class="console-grid">
+            <div class="readout-main">
+              <p class="console-label">当前深度 <span>DEPTH</span></p>
+              <p class="depth-number"><span id="depth-display">0</span><span class="depth-unit">m</span></p>
+              <div class="zone-row">
+                <span class="zone-code" id="zone-code">SUNLIGHT ZONE</span>
+                <span class="zone-name" id="zone-name">透光带</span>
+                <span class="zone-range" id="zone-range">0–200 m</span>
+              </div>
+              <p class="zone-desc" id="zone-desc">阳光充足，浮游植物在这里进行光合作用。生物发光并不常见，更多被用来迷惑捕食者，或在受惊时短暂闪光。</p>
+              <div class="nearby">
+                <p class="console-label">这一水层可能出现 <span>SPECIES NEARBY</span></p>
+                <div class="nearby-list" id="nearby-species">
+                  <button class="nearby-chip" type="button" data-species-link="firefly"><i aria-hidden="true"></i>萤火鱿<span>查看档案 →</span></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="readout-metrics">
+              <div class="metric-grid">
+                <div class="metric metric-wide">
+                  <div class="metric-head"><span>残余阳光</span><span>REL. SUNLIGHT</span></div>
+                  <p class="metric-value metric-value--text" id="light-value">100%</p>
+                  <div class="meter" aria-hidden="true"><span id="light-bar" style="width: 100%"></span></div>
+                </div>
+                <div class="metric">
+                  <div class="metric-head"><span>水温</span><span>TEMP</span></div>
+                  <p class="metric-value"><span id="temp-value">22.0</span><small>°C</small></p>
+                </div>
+                <div class="metric">
+                  <div class="metric-head"><span>静水压</span><span>PRESSURE</span></div>
+                  <p class="metric-value"><span id="pressure-value">1</span><small>atm</small></p>
+                </div>
+                <div class="metric metric-wide">
+                  <div class="metric-head"><span>生物发光</span><span>BIOLUMINESCENCE</span></div>
+                  <p class="bio-value" id="bio-value">偶见 · 阳光主导</p>
+                  <div class="bio-dots" id="bio-dots" aria-hidden="true">
+                    <i class="is-on"></i><i class="is-on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="profile-panel">
+              <div class="profile-head">
+                <div>
+                  <p class="console-label">阳光衰减曲线 <span>LIGHT PROFILE</span></p>
+                  <p class="profile-sub">纵轴为对数刻度：每下潜 100 米，阳光约变为原来的十分之一</p>
+                </div>
+                <span class="profile-chip">模型估算</span>
+              </div>
+              <div class="profile-chart" id="light-chart"></div>
+            </div>
+          </div>
+
+          <p class="console-note"><strong>模型说明</strong> 相对光照按 I / I₀ = 10<sup>−0.01z</sup> 估算（z 为深度，单位 m），温度取典型开阔大洋剖面。它们是帮助理解数量级的示意值，不同海域的实测结果会有差异。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section guide" id="guide" aria-labelledby="guide-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-num">02</span><span>发光图鉴 · SPECIES GUIDE</span></p>
+            <h2 class="section-title" id="guide-title">四位把黑暗<br>当作舞台的<span class="title-accent">居民</span>。</h2>
+          </div>
+          <p class="section-intro">按常见栖息深度由浅入深排列。每一份档案都可以把你送回下潜模拟器，停在它最常出没的水层；四幅插图均为 AI 生成的概念示意。</p>
+        </header>
+
+        <div class="species-grid">
+          <article class="species-card reveal" id="species-firefly" tabindex="-1" aria-labelledby="name-firefly">
+            <figure class="species-media">
+              <img src="assets/species-firefly-squid.webp" alt="AI 生成的萤火鱿概念插图：半透明身体悬浮在深蓝色海水中，腕足尖端点缀着蓝色发光器" width="1280" height="1024" loading="lazy" decoding="async">
+              <span class="species-index">01 / 04</span>
+              <span class="species-zone">弱光带</span>
+            </figure>
+            <div class="species-body">
+              <div class="species-head">
+                <div>
+                  <h3 class="species-name" id="name-firefly">萤火鱿</h3>
+                  <p class="species-latin">Watasenia scintillans</p>
+                </div>
+                <span class="species-size">体长 ≈ 7 cm</span>
+              </div>
+              <p class="species-desc">全身点缀着约 1,000 个微小发光器，腕足尖端最亮。白天它沉在 200–600 米的弱光带里，夜里上浮到表层觅食；每年 3–6 月，还会成群游向日本富山湾沿岸产卵，把海湾点亮成一条蓝色星河。</p>
+              <dl class="species-facts">
+                <div><dt>发光部位</dt><dd>腕足尖端、眼周与腹侧，约 1,000 个发光器</dd></div>
+                <div><dt>生存策略</dt><dd>反照明伪装 · 诱捕浮游生物 · 繁殖期求偶</dd></div>
+                <div><dt>常见深度</dt><dd>0–600 m（夜间上浮至表层）</dd></div>
+              </dl>
+              <p class="species-note"><strong>档案备注</strong>寿命约一年，产卵后便结束一生；夜色中的蓝色荧光，是它们短暂生命里最亮的一段。</p>
+              <div class="species-foot">
+                <div class="depth-meter" aria-hidden="true">
+                  <div class="depth-meter-track"><span class="depth-meter-range" style="--start: 0%; --span: 10%"></span><span class="depth-meter-focus" style="--focus: 5%"></span></div>
+                  <div class="depth-meter-labels"><span>0 m</span><span>常见 0–600 m</span><span>6,000 m</span></div>
+                </div>
+                <button class="species-dive" type="button" data-dive-target="300">
+                  下潜到 300 m
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10m0 0 4-4m-4 4L4 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="species-card reveal" id="species-vampire" tabindex="-1" aria-labelledby="name-vampire" style="--reveal-delay: 100ms">
+            <figure class="species-media">
+              <img src="assets/species-vampire-squid.webp" alt="AI 生成的吸血鬼乌贼概念插图：暗红色身体与斗篷状腕足，腕尖发出蓝色荧光" width="1280" height="1024" loading="lazy" decoding="async">
+              <span class="species-index">02 / 04</span>
+              <span class="species-zone">弱光带</span>
+            </figure>
+            <div class="species-body">
+              <div class="species-head">
+                <div>
+                  <h3 class="species-name" id="name-vampire">吸血鬼乌贼</h3>
+                  <p class="species-latin">Vampyroteuthis infernalis</p>
+                </div>
+                <span class="species-size">全长 ≈ 30 cm</span>
+              </div>
+              <p class="species-desc">名字像恶魔，性情却温和。它常年住在氧气极低的 600–900 米水层，以缓缓沉降的「海洋雪」为食。遇到威胁时，它不喷墨，而是从腕尖释放一团会发光的黏液，像星云一样在黑暗中替它断后。</p>
+              <dl class="species-facts">
+                <div><dt>发光部位</dt><dd>八条腕足尖端的发光器</dd></div>
+                <div><dt>生存策略</dt><dd>发光黏液云 · 腕尖闪光迷惑捕食者</dd></div>
+                <div><dt>常见深度</dt><dd>600–900 m（低氧中层带）</dd></div>
+              </dl>
+              <p class="species-note"><strong>档案备注</strong>它既不是真正的乌贼，也不是章鱼，而是古老头足类分支——幽灵蛸目现存的唯一物种。</p>
+              <div class="species-foot">
+                <div class="depth-meter" aria-hidden="true">
+                  <div class="depth-meter-track"><span class="depth-meter-range" style="--start: 10%; --span: 5%"></span><span class="depth-meter-focus" style="--focus: 12.5%"></span></div>
+                  <div class="depth-meter-labels"><span>0 m</span><span>常见 600–900 m</span><span>6,000 m</span></div>
+                </div>
+                <button class="species-dive" type="button" data-dive-target="750">
+                  下潜到 750 m
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10m0 0 4-4m-4 4L4 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="species-card reveal" id="species-angler" tabindex="-1" aria-labelledby="name-angler">
+            <figure class="species-media">
+              <img src="assets/species-anglerfish.webp" alt="AI 生成的角鮟鱇概念插图：通体漆黑的雌鱼张开利齿，头顶的拟饵发出冷白色光" width="1280" height="1024" loading="lazy" decoding="async">
+              <span class="species-index">03 / 04</span>
+              <span class="species-zone">弱光带 → 无光带</span>
+            </figure>
+            <div class="species-body">
+              <div class="species-head">
+                <div>
+                  <h3 class="species-name" id="name-angler">角鮟鱇</h3>
+                  <p class="species-latin">Melanocetus johnsonii</p>
+                </div>
+                <span class="species-size">雌鱼 ≈ 18 cm</span>
+              </div>
+              <p class="species-desc">雌鱼头顶长着一根由背鳍棘特化成的「钓竿」，末端的拟饵体里住着发光细菌。她通过调节供氧来控制亮度，把趋光的小动物一步步引到长满利齿的嘴边——光来自细菌，诱饵却是她自己的。</p>
+              <dl class="species-facts">
+                <div><dt>发光部位</dt><dd>头顶鳍棘末端的拟饵体（含共生发光细菌）</dd></div>
+                <div><dt>生存策略</dt><dd>诱捕趋光猎物；亮度可由宿主调节</dd></div>
+                <div><dt>常见深度</dt><dd>约 200–1,500 m（记录可至 4,500 m）</dd></div>
+              </dl>
+              <p class="species-note"><strong>档案备注</strong>雌鱼可达 18 cm，雄鱼却只有约 2.9 cm；雄鱼通常不独立捕食，一生只专注于寻找配偶。</p>
+              <div class="species-foot">
+                <div class="depth-meter" aria-hidden="true">
+                  <div class="depth-meter-track"><span class="depth-meter-range" style="--start: 3.33%; --span: 21.67%"></span><span class="depth-meter-focus" style="--focus: 16.67%"></span></div>
+                  <div class="depth-meter-labels"><span>0 m</span><span>常见 200–1,500 m</span><span>6,000 m</span></div>
+                </div>
+                <button class="species-dive" type="button" data-dive-target="1000">
+                  下潜到 1,000 m
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10m0 0 4-4m-4 4L4 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="species-card reveal" id="species-atolla" tabindex="-1" aria-labelledby="name-atolla" style="--reveal-delay: 100ms">
+            <figure class="species-media">
+              <img src="assets/species-atolla.webp" alt="AI 生成的警报水母概念插图：深红色伞体，伞缘环绕一圈亮蓝色发光器" width="1280" height="1024" loading="lazy" decoding="async">
+              <span class="species-index">04 / 04</span>
+              <span class="species-zone">无光带 → 深渊带</span>
+            </figure>
+            <div class="species-body">
+              <div class="species-head">
+                <div>
+                  <h3 class="species-name" id="name-atolla">警报水母</h3>
+                  <p class="species-latin">Atolla wyvillei</p>
+                </div>
+                <span class="species-size">伞径 ≈ 15 cm</span>
+              </div>
+              <p class="species-desc">受到攻击时，深红色的伞体边缘会亮起急速旋转的蓝色光轮，像拉响「防盗警报」——把更大的捕食者引来，让袭击者自顾不暇。科学家模仿这套闪光做出的电子水母诱饵，曾帮助首次在深海拍到活体大王乌贼。</p>
+              <dl class="species-facts">
+                <div><dt>发光部位</dt><dd>伞缘一圈发光器</dd></div>
+                <div><dt>生存策略</dt><dd>「防盗警报」式闪光，吓退袭击者或引来更大的捕食者</dd></div>
+                <div><dt>常见深度</dt><dd>500–5,000 m</dd></div>
+              </dl>
+              <p class="species-note"><strong>档案备注</strong>深红色在深海里几乎不可见——没有红光可以反射，它看起来就是一团纯粹的黑色。</p>
+              <div class="species-foot">
+                <div class="depth-meter" aria-hidden="true">
+                  <div class="depth-meter-track"><span class="depth-meter-range" style="--start: 8.33%; --span: 75%"></span><span class="depth-meter-focus" style="--focus: 33.33%"></span></div>
+                  <div class="depth-meter-labels"><span>0 m</span><span>常见 500–5,000 m</span><span>6,000 m</span></div>
+                </div>
+                <button class="species-dive" type="button" data-dive-target="2000">
+                  下潜到 2,000 m
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10m0 0 4-4m-4 4L4 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section notes" id="notes" aria-labelledby="notes-title">
+      <div class="container">
+        <div class="notes-grid">
+          <div class="notes-lead reveal">
+            <p class="eyebrow"><span class="eyebrow-num">03</span><span>观测笔记 · FIELD NOTES</span></p>
+            <h2 class="section-title" id="notes-title">在黑暗里，<br>光是一种<span class="title-accent">语言</span>。</h2>
+            <p class="notes-text">生物发光不是反射，也不是发热：在荧光素酶的催化下，荧光素与氧气反应，把化学能直接变成光。海水会迅速吸收红光与橙光，蓝绿光传得最远——所以深海里的光，大多是冷色调的蓝与青。</p>
+            <p class="notes-text">当阳光退场，光就成了一种语言：它可以是诱饵、警报、烟幕，也可以是一件让轮廓消失的隐身衣。</p>
+          </div>
+
+          <div class="principles">
+            <article class="principle reveal">
+              <div class="principle-icon" aria-hidden="true">
+                <svg viewBox="0 0 56 56" fill="none">
+                  <path d="M8 45C15 21 29 13 41 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M41 20c3 4 3 8 1 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="41" cy="38" r="4.2" fill="currentColor"/>
+                  <path d="M41 27v-4M32 34l-3.2-2.6M50 34l3.2-2.6M32 43l-3 2.8M50 43l3 2.8M41 46v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".75"/>
+                </svg>
+              </div>
+              <div class="principle-copy">
+                <span class="principle-index">01 / LURE</span>
+                <h3>诱捕</h3>
+                <p>在食物稀少的海里，把猎物请到嘴边，比追着猎物跑更划算。角鮟鱇头顶的发光拟饵，就是把「趋光」变成陷阱的典型。</p>
+              </div>
+            </article>
+            <article class="principle reveal" style="--reveal-delay: 90ms">
+              <div class="principle-icon" aria-hidden="true">
+                <svg viewBox="0 0 56 56" fill="none">
+                  <circle cx="28" cy="28" r="4.6" fill="currentColor"/>
+                  <path d="M18 18a14.2 14.2 0 0 0 0 20M38 18a14.2 14.2 0 0 1 0 20M11 11a23.6 23.6 0 0 0 0 34M45 11a23.6 23.6 0 0 1 0 34" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+                </svg>
+              </div>
+              <div class="principle-copy">
+                <span class="principle-index">02 / DEFENSE</span>
+                <h3>防御</h3>
+                <p>突然亮起的强光能让捕食者短暂失明；警报水母的蓝色光轮则像防盗警报，把更大的猎手招来，让袭击者自顾不暇。</p>
+              </div>
+            </article>
+            <article class="principle reveal" style="--reveal-delay: 180ms">
+              <div class="principle-icon" aria-hidden="true">
+                <svg viewBox="0 0 56 56" fill="none">
+                  <path d="M14 8v12M28 8v12M42 8v12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="2.5 5" opacity=".75"/>
+                  <path d="M11 33c10 9 24 9 34 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="18" cy="44" r="2" fill="currentColor"/>
+                  <circle cx="28" cy="47" r="2" fill="currentColor"/>
+                  <circle cx="38" cy="44" r="2" fill="currentColor"/>
+                </svg>
+              </div>
+              <div class="principle-copy">
+                <span class="principle-index">03 / COUNTER-ILLUMINATION</span>
+                <h3>反照明伪装</h3>
+                <p>从下往上看，任何动物都是一个剪影。腹侧的发光器把亮度调到与上方漏下的微光一致，就能把自己「擦除」在背景里。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="stats reveal" role="list" aria-label="深海关键数字">
+          <div class="stat" role="listitem">
+            <p class="stat-value">76<small>%</small></p>
+            <p class="stat-label">开阔大洋远洋生物中能够发光的比例；数据来自蒙特雷湾观测统计</p>
+          </div>
+          <div class="stat" role="listitem">
+            <p class="stat-value">1<small>%</small></p>
+            <p class="stat-label">200 米深处残余的阳光；到 1,000 米，只剩约 10<sup>−8</sup>%</p>
+          </div>
+          <div class="stat" role="listitem">
+            <p class="stat-value">≈600<small>atm</small></p>
+            <p class="stat-label">6,000 米深处的静水压，相当于每平方厘米承受约 600 公斤</p>
+          </div>
+        </div>
+        <p class="stats-source">数据说明：光照与压力为按模型估算的示意值；76% 引自 Martini &amp; Haddock（2017）对蒙特雷湾远洋生物的调查。物种信息参考 MBARI 与 NOAA Ocean Exploration 的公开资料。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a class="brand" href="#top" aria-label="深渊微光，回到顶部">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M5 16c0-6 4.9-10 11-10s11 4 11 10H5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M10 16v5m6-5v7m6-7v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="16" cy="10.5" r="1.5" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-text">深渊微光<small>ABYSSAL GLOW</small></span>
+        </a>
+        <nav class="footer-nav" aria-label="页脚导航">
+          <a href="#dive">下潜实验</a>
+          <a href="#guide">发光图鉴</a>
+          <a href="#notes">观测笔记</a>
+          <a href="#top">回到海面 ↑</a>
+        </nav>
+      </div>
+      <p class="footer-note">影像与四幅物种插图均为 AI 生成的概念示意，并非真实观测照片；光照、温度与压力是帮助理解数量级的教学简化模型，不代表特定海域的实测值。</p>
+      <div class="footer-bottom">
+        <span>© 2026 深渊微光 · ABYSSAL GLOW</span>
+        <span>资料参考：MBARI · NOAA Ocean Exploration · Martini &amp; Haddock (2017)</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
